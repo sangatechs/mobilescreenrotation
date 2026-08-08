@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Happens When a Mobile Game Screen Rotates</title>
+<script>const c=document.createElement('link');c.rel='canonical';c.href=window.location.href;document.head.appendChild(c);</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What Happens When a Mobile Game Screen Rotates",
+  "description": "A general look at how Android apps respond when a phone changes between portrait and landscape orientation, including layout rearrangement and maintaining the current visible activity state.",
+  "author": {"@type": "Organization", "name": "3pattilootapk.com.pk"},
+  "publisher": {"@type": "Organization", "name": "3pattitigergame.com.pk"}
+}
+</script>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Calibri',sans-serif;background:#f5f8f0;color:#0a1808;line-height:1.84;}
+  header{background:linear-gradient(130deg,#0a2808,#1a4818);padding:54px 20px;text-align:center;}
+  header h1{font-size:2em;color:#c0f080;max-width:820px;margin:0 auto;line-height:1.3;}
+  header p{color:#70b840;margin-top:12px;}
+  .container{max-width:870px;margin:0 auto;padding:44px 20px;}
+  .intro{background:#fff;border-top:4px solid #3a8020;padding:26px 30px;border-radius:0 0 8px 8px;margin-bottom:36px;font-size:1.04em;color:#0a1808;box-shadow:0 2px 8px rgba(0,0,0,.07);}
+  h2{color:#1a5010;font-size:1.33em;margin:34px 0 12px;}
+  p{margin-bottom:17px;color:#1a2a10;font-size:1.01em;}
+  .rotation-sequence{list-style:none;margin:16px 0;}
+  .rotation-sequence li{padding:14px 16px 14px 54px;position:relative;background:#fff;border-radius:8px;margin-bottom:12px;color:#0a1808;border:1px solid #b8d8a0;box-shadow:0 1px 3px rgba(0,0,0,.05);}
+  .rotation-sequence li::before{content:attr(data-n);position:absolute;left:15px;top:13px;background:#3a8020;color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.82em;font-weight:700;}
+  .concern-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:28px 0;}
+  .cg-box{background:#f0f8e8;border-left:4px solid #3a8020;padding:16px 15px;border-radius:0 8px 8px 0;}
+  .cg-box h4{color:#1a5010;font-size:.93em;margin-bottom:7px;}
+  .cg-box p{font-size:.88em;color:#2a3a18;margin:0;}
+  @media(max-width:540px){.concern-grid{grid-template-columns:1fr;}}
+  .state-preservation{background:#fff;border:1px solid #b8d8a0;border-radius:8px;padding:20px 24px;margin:28px 0;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+  .state-preservation h3{color:#1a5010;margin-bottom:12px;font-size:1.05em;}
+  .sp-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;}
+  .sp-row .badge{background:#3a8020;color:#fff;padding:3px 10px;border-radius:10px;font-size:.78em;font-weight:700;flex-shrink:0;white-space:nowrap;}
+  .sp-row p{font-size:.9em;color:#2a3a18;margin:0;}
+  .callout{background:#0a2808;color:#c0f080;padding:20px 24px;border-radius:8px;margin:28px 0;}
+  .anchor-para{background:#f0f8e8;border:2px solid #3a8020;border-radius:8px;padding:24px 28px;margin:35px 0;font-size:1.04em;color:#0a1808;font-style:italic;}
+  .anchor-para a{color:#1a5010;text-decoration:none;font-weight:700;font-style:normal;}
+  .anchor-para a:hover{text-decoration:underline;}
+  footer{background:#0a2808;text-align:center;padding:28px;color:#2a5818;font-size:.9em;margin-top:50px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>What Happens When a Mobile Game Screen Rotates</h1>
+  <p>How Android apps respond to orientation changes and what challenges this creates</p>
+</header>
+<div class="container">
+  <div class="intro">
+    When a phone is rotated from upright to sideways — or from landscape back to portrait — the operating system recognizes the change and notifies the running application. What happens next depends on how the application is designed to respond. For a mobile game, a rotation event during active play is a significant challenge: the interface must adapt to fundamentally different available dimensions while maintaining a coherent user experience. Understanding what actually happens at each step explains why this is not a trivial problem.
+  </div>
+
+  <h2>The Technical Sequence of a Rotation Event</h2>
+  <p>Rotation events on Android follow a defined sequence. The device's orientation sensor detects a change in physical position. The operating system evaluates whether the detected orientation meets the threshold for a recognized orientation change. If it does, the system signals the active application that its orientation has changed. How the application responds — rebuilding its layout, preserving state, or ignoring the change — depends on its configuration and implementation.</p>
+
+  <ul class="rotation-sequence">
+    <li data-n="1">Device sensors detect change in physical orientation beyond the defined threshold angle</li>
+    <li data-n="2">Operating system evaluates whether the new orientation meets the criteria for a recognized portrait or landscape state</li>
+    <li data-n="3">System notifies the active application of the configuration change</li>
+    <li data-n="4">Application receives the notification and must respond — typically by rebuilding or rearranging its layout for the new dimensions</li>
+    <li data-n="5">Interface elements are positioned and rendered in the new layout appropriate to the new orientation</li>
+    <li data-n="6">Game state that was active before rotation must be restored so the player can continue from where they were</li>
+  </ul>
+
+  <h2>The Layout Rearrangement Challenge</h2>
+  <p>Rotating from portrait to landscape fundamentally changes the available screen dimensions. What was a tall, narrow canvas becomes a wide, shallow one. Every element that was sized and positioned for portrait must now be repositioned for landscape. A card hand that ran along the screen bottom in portrait may need to run along one side in landscape. Controls that stacked vertically may need to spread horizontally. Information panels that fit in the side margins in one orientation may need to move to the top or bottom in the other.</p>
+  <p>This rearrangement is not mechanical — it cannot be handled simply by stretching or compressing the portrait layout into the landscape shape. An element that is 80% of screen width in portrait will be disproportionately huge if that percentage is applied to the landscape screen's greater width. A coherent landscape layout requires its own considered arrangement, not just a scaling of the portrait version.</p>
+
+  <div class="concern-grid">
+    <div class="cg-box">
+      <h4>Card Area Rearrangement</h4>
+      <p>The playing field occupies different proportions. Landscape provides more width for horizontal card arrangements; portrait provides more vertical space for stacking.</p>
+    </div>
+    <div class="cg-box">
+      <h4>Control Relocation</h4>
+      <p>Action buttons and interaction controls may move between orientations. Bottom-placement in portrait may become side-placement in landscape.</p>
+    </div>
+    <div class="cg-box">
+      <h4>Player Position Display</h4>
+      <p>Other players positioned around a table may need different spatial arrangements in landscape versus portrait to maintain visual clarity.</p>
+    </div>
+    <div class="cg-box">
+      <h4>Text Wrapping</h4>
+      <p>Labels and status text that fit on one line in portrait may need to wrap in landscape if the available width per panel changes significantly.</p>
+    </div>
+  </div>
+
+  <h2>The State Preservation Requirement</h2>
+  <p>The most critical requirement during a rotation event is that the game's current state — the cards in play, whose turn it is, the current round phase, any in-progress interactions — must be preserved through the layout change. A player who rotates their phone during an active hand should see exactly the same game situation after the rotation as before, just in a different visual arrangement.</p>
+
+  <div class="state-preservation">
+    <h3>What Must Survive a Rotation</h3>
+    <div class="sp-row">
+      <div class="badge">Cards</div>
+      <p>The player's current hand should be unchanged. Cards dealt before rotation remain dealt after rotation in the same state.</p>
+    </div>
+    <div class="sp-row">
+      <div class="badge">Round state</div>
+      <p>The current round phase, turn order, and active player status must all be correctly reflected in the post-rotation interface.</p>
+    </div>
+    <div class="sp-row">
+      <div class="badge">Session data</div>
+      <p>All session-level information — connected players, session identity — must be maintained through the local layout change.</p>
+    </div>
+    <div class="sp-row">
+      <div class="badge">UI state</div>
+      <p>Any open menus, selected items, or partially completed interactions should ideally persist or be gracefully restored after rotation.</p>
+    </div>
+  </div>
+
+  <h2>How Different Applications Handle Rotation</h2>
+  <p>Different applications handle rotation in different ways depending on their specific requirements. Some applications define a single supported orientation and lock it — preventing rotation entirely so the layout never needs to adapt. Some applications support both orientations and design distinct layouts for each. Some applications handle rotation by rebuilding their layout while carefully saving and restoring all relevant state. And some applications handle rotation poorly — either losing state, displaying incorrectly, or crashing.</p>
+  <p>For a card game, the appropriate approach depends on design goals. If the game experience is designed to work in one orientation and the other orientation does not offer meaningful benefits, locking orientation is a valid and simple choice. If supporting both orientations genuinely improves the experience for players who prefer each — or for players who change how they hold their device during play — investing in proper multi-orientation support with careful state preservation is worth the additional complexity.</p>
+
+  <div class="callout">
+    <strong>Technical requirement:</strong> A rotation event is a local device event — it does not affect the shared game state held on the server. Whatever cards were dealt, whatever round state was active — that all remains unchanged during a rotation. Only the local interface needs to adapt. This separation is important: state preservation during rotation is about the local interface correctly re-displaying the server-held state, not about changing or recovering server state.
+  </div>
+
+  <div class="anchor-para">
+    Rotating a smartphone changes the dimensions available to an app even though the user's current activity may remain the same. Considering <a href="https://3pattilootapk.com.pk/">3 patti loot game</a> in this technical context helps illustrate why mobile interfaces need to rearrange screen elements while maintaining a coherent experience.
+  </div>
+
+  <h2>Visual Continuity During the Rotation Transition</h2>
+  <p>The moment of rotation itself — the brief period between portrait and landscape — can be handled in different ways. An abrupt immediate switch from one layout to the other can feel jarring. A smooth animated transition can help players understand that their screen rotated rather than wondering whether the application crashed and restarted. The transition communicates the relationship between the before and after states, helping users maintain their spatial orientation within the interface.</p>
+  <p>Even when a transition animation is not used, providing a clear, quickly settled post-rotation layout reduces disorientation. A layout that takes several seconds to stabilize after rotation — elements shifting around as the application tries to determine their final positions — makes the rotation experience feel unstable and poorly handled. Fast, decisive layout resolution after a rotation is a sign of well-prepared orientation handling.</p>
+</div>
+<footer>
+  <p>&copy; 2025 3pattilootapk.com.pk &mdash; Mobile Game Interface Concepts</p>
+</footer>
+</body>
+</html>
